@@ -33,6 +33,29 @@ void writeChunk(Chunk *chunk, uint8_t byte, int line) {
     chunk->count++;
 }
 
+void writeConstant(Chunk *chunk, Value value, int line) {
+    int constant = addConstant(chunk, value);
+    if (constant < 256) {
+        writeChunk(chunk, OP_CONSTANT, line);
+        writeChunk(chunk, constant, line);
+        return;
+    }
+
+    Num24bit operand = splitInteger(constant);
+    writeChunk(chunk, OP_CONSTANT_LONG, line);
+    writeChunk(chunk, operand.upperEnd, line);
+    writeChunk(chunk, operand.middleEnd, line);
+    writeChunk(chunk, operand.lowerEnd, line);
+}
+
+Num24bit splitInteger(int value) {
+    Num24bit result;
+    result.upperEnd = value >> 8;
+    result.middleEnd = (0b11110000 & value) >> 4;
+    result.lowerEnd = 0b1111 & value;
+    return result;
+}
+
 int addConstant(Chunk *chunk, Value value) {
     writeValueArray(&chunk->constants, value);
     return chunk->constants.count - 1;
