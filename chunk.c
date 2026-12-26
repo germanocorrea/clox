@@ -41,14 +41,18 @@ void writeConstant(Chunk *chunk, Value value, int line) {
         return;
     }
 
-    Num24bit operand = splitInteger(constant);
+    Num24bit operand = split24bitInt(constant);
     writeChunk(chunk, OP_CONSTANT_LONG, line);
     writeChunk(chunk, operand.upperEnd, line);
     writeChunk(chunk, operand.middleEnd, line);
     writeChunk(chunk, operand.lowerEnd, line);
 }
 
-Num24bit splitInteger(int value) {
+uint32_t merge24bitInt(uint8_t upper, uint8_t middle, uint8_t lower) {
+    return (upper << 8) | (middle << 4) | lower;
+}
+
+Num24bit split24bitInt(int value) {
     Num24bit result;
     result.upperEnd = value >> 8;
     result.middleEnd = (0b11110000 & value) >> 4;

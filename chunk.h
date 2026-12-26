@@ -31,6 +31,7 @@ void writeChunk(Chunk *chunk, uint8_t byte, int line);
 int addConstant(Chunk *chunk, Value value);
 int getLine(Chunk *chunk, int idx);
 void writeConstant(Chunk *chunk, Value value, int line);
-Num24bit splitInteger(int value);
+Num24bit split24bitInt(int value);
+uint32_t merge24bitInt(uint8_t upper, uint8_t middle, uint8_t lower);
 
 #endif

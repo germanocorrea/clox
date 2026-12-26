@@ -34,7 +34,7 @@ static int constantLongInstruction(const char *name, Chunk *chunk, int offset) {
     uint8_t middleEnd = chunk->code[offset + 2];
     uint8_t lowerEnd = chunk->code[offset + 3];
 
-    uint32_t constant = (upperEnd << 8) | (middleEnd << 4) | lowerEnd;
+    uint32_t constant = merge24bitInt(upperEnd, middleEnd, lowerEnd);
 
     Value value = chunk->constants.values[constant];
 
